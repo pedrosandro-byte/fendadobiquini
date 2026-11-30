@@ -1,0 +1,255 @@
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="fb-login">
+    <div class="fb-login__container">
+
+        <div class="fb-login__cabecalho">
+            <span class="fb-login__etiqueta">QUE BOM TER VOCÊ AQUI!</span>
+            <h1>Bem-vinda de volta!</h1>
+            <p>Entre na sua conta e continue aproveitando o verão.</p>
+        </div>
+
+        <form class="fb-login__form" id="formLogin">
+
+            <div class="fb-login__campos">
+
+                <div class="fb-login__campo">
+                    <label for="Email">E-mail</label>
+                    <input type="email" id="Email" name="Email"
+                           placeholder="voce@email.com"
+                           autocomplete="email" required />
+                </div>
+
+                <div class="fb-login__campo">
+                    <label for="Senha">Senha</label>
+                    <input type="password" id="Senha" name="Senha"
+                           placeholder="Digite sua senha"
+                           autocomplete="current-password" required />
+                </div>
+
+                <div class="fb-login__campo">
+                    <label for="Telefone">Telefone</label>
+                    <input type="tel" id="Telefone" name="Telefone"
+                           placeholder="+55 (11) 99999-9999"
+                           autocomplete="tel" maxlength="19" required />
+                </div>
+
+            </div>
+
+            <div class="fb-login__botoes">
+
+                <a asp-controller="Home" asp-action="Index"
+                   class="fb-login__btn fb-login__btn--cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="fb-login__btn fb-login__btn--logar">
+                    Logar
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="fb-login__rodape">
+            <span>☀</span> É sempre verão quando você está aqui.
+        </p>
+
+    </div>
+</section>
+
+@section Styles {
+<style>
+    .fb-login {
+        background: linear-gradient(135deg, #FFF0D7, #fffaf2);
+        padding: 65px 20px 75px;
+    }
+
+    .fb-login__container {
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .fb-login__cabecalho {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .fb-login__etiqueta {
+        display: inline-block;
+        background: #F4C96B;
+        color: #245E61;
+        padding: 6px 17px;
+        border-radius: 30px;
+        font-size: .75rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .fb-login__cabecalho h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        margin-bottom: 8px;
+    }
+
+    .fb-login__cabecalho p {
+        color: #245E61;
+        margin: 0;
+    }
+
+    .fb-login__form {
+        background: #FFFFFF;
+        padding: clamp(22px, 5vw, 45px);
+        border-radius: 26px;
+        box-shadow: 0 12px 35px rgba(36, 94, 97, .12);
+        border-top: 6px solid #36BFC0;
+    }
+
+    .fb-login__campos {
+        display: flex;
+        flex-direction: column;
+        gap: 23px;
+    }
+
+    .fb-login__campo {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .fb-login__campo label {
+        color: #245E61;
+        font-weight: 700;
+        font-size: .92rem;
+    }
+
+    .fb-login__campo input {
+        width: 100%;
+        height: 52px;
+        padding: 0 16px;
+        border: 1.5px solid #d8e7e3;
+        border-radius: 12px;
+        background: #fff;
+        color: #245E61;
+        font: inherit;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .fb-login__campo input::placeholder {
+        color: #9aadaa;
+    }
+
+    .fb-login__campo input:focus {
+        outline: none;
+        border-color: #36BFC0;
+        box-shadow: 0 0 0 4px rgba(54, 191, 192, .14);
+    }
+
+    .fb-login__botoes {
+        display: flex;
+        justify-content: flex-end;
+        gap: 14px;
+        margin-top: 35px;
+    }
+
+    .fb-login__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 30px;
+        border: 0;
+        border-radius: 30px;
+        font: inherit;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform .2s, filter .2s;
+    }
+
+    .fb-login__btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(.96);
+    }
+
+    .fb-login__btn--cancelar {
+        background: #FCE0D8;
+        color: #B94D3A;
+    }
+
+    .fb-login__btn--logar {
+        background: #CDEDE3;
+        color: #245E61;
+    }
+
+    .fb-login__rodape {
+        text-align: center;
+        margin-top: 25px;
+        color: #245E61;
+        font-size: .9rem;
+    }
+
+    .fb-login__rodape span {
+        color: #F4C96B;
+        font-size: 1.2rem;
+    }
+
+    @@media (max-width: 600px) {
+        .fb-login {
+            padding: 40px 15px 55px;
+        }
+
+        .fb-login__botoes {
+            flex-direction: column-reverse;
+        }
+
+        .fb-login__btn {
+            width: 100%;
+        }
+    }
+</style>
+}
+
+@section Scripts {
+<script>
+    const telefoneLogin = document.getElementById("Telefone");
+
+    telefoneLogin.addEventListener("input", function () {
+        let numeros = this.value.replace(/\D/g, "");
+
+        if (numeros.startsWith("55")) {
+            numeros = numeros.substring(2);
+        }
+
+        numeros = numeros.substring(0, 11);
+
+        let formatado = "+55";
+
+        if (numeros.length > 0) {
+            formatado += " (" + numeros.substring(0, 2);
+        }
+
+        if (numeros.length >= 3) {
+            formatado += ") " + numeros.substring(2, 7);
+        }
+
+        if (numeros.length >= 8) {
+            formatado += "-" + numeros.substring(7, 11);
+        }
+
+        this.value = formatado;
+    });
+
+    
+/* cocóooo aqui vcs coloca o banco de dados e com o if e else, deixa a mensagem pra quando o formulario nao acha o resultado no banco */
+    document.getElementById("formLogin").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        alert("Este Login não existe, verifique as informações.");
+    });
+</script>
+}

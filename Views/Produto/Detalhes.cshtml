@@ -1,0 +1,113 @@
+@model IEnumerable<fendadobiquini.Models.Produto>
+
+@{
+    var busca = ViewData["BuscaAtual"] as string;
+    var categoria = ViewData["CategoriaAtual"] as string;
+
+    if (!string.IsNullOrWhiteSpace(busca))
+    {
+        ViewData["Title"] = $"Busca: {busca}";
+    }
+    else if (!string.IsNullOrWhiteSpace(categoria))
+    {
+        ViewData["Title"] = categoria;
+    }
+    else
+    {
+        ViewData["Title"] = "Todos os Produtos";
+    }
+}
+
+<div class="container my-5">
+    <div class="mb-4">
+        @if (!string.IsNullOrWhiteSpace(busca))
+        {
+            <span class="text-muted small text-uppercase fw-bold">Resultados da pesquisa</span>
+            <h1 style="color: #165B5E; font-family: serif;">Você buscou por: "@busca"</h1>
+        }
+        else if (!string.IsNullOrWhiteSpace(categoria))
+        {
+            <h1 style="color: #165B5E; font-family: serif;">Categoria: @categoria</h1>
+        }
+        else
+        {
+            <h1 style="color: #165B5E; font-family: serif;">Todos os Produtos</h1>
+        }
+        <p class="text-muted">@Model.Count() @(Model.Count() == 1 ? "peça encontrada" : "peças encontradas")</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 my-4 bg-light rounded">
+            <h3 class="fw-bold mb-2" style="color: #165B5E;">Nenhuma peça encontrada</h3>
+            <p class="text-muted mb-4">Não encontramos produtos com esse termo. Que tal conferir nossas categorias?</p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a asp-controller="Biquini" asp-action="Index" class="btn btn-dark">Ver Biquínis</a>
+                <a asp-controller="Maio" asp-action="Index" class="btn btn-outline-dark">Ver Maiôs</a>
+                <a asp-controller="Acessorio" asp-action="Index" class="btn btn-outline-dark">Ver Acessórios</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="@(item.Imagens.FirstOrDefault() ?? "/images/sem-foto.jpg")"
+                             class="card-img-top"
+                             alt="@item.Nome"
+                             style="height: 300px; object-fit: cover;">
+
+                        <div class="card-body d-flex flex-column">
+                            @if (item is fendadobiquini.Models.Promocao promoBadge)
+                            {
+                                <span class="badge bg-danger mb-2 align-self-start">
+                                    -@promoBadge.CalcularPorcentagemDesconto()% OFF
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-light text-dark border mb-2 align-self-start">
+                                    @item.Categoria
+                                </span>
+                            }
+
+                            <h5 class="card-title fw-bold">@item.Nome</h5>
+
+                            <p class="card-text mb-1">
+                                <strong>Tamanhos:</strong> @string.Join(", ", item.Tamanhos)
+                            </p>
+                            <p class="card-text mb-3">
+                                <strong>Cores:</strong> @string.Join(", ", item.Cores)
+                            </p>
+
+                            <div class="mt-auto">
+                                @if (item is fendadobiquini.Models.Promocao promoPreco)
+                                {
+                                    <span class="text-muted text-decoration-line-through small">
+                                        @promoPreco.Preco.ToString("C")
+                                    </span>
+                                    <h4 class="fw-bold mb-3 text-danger">
+                                        @promoPreco.PrecoPromocional.ToString("C")
+                                    </h4>
+                                }
+                                else
+                                {
+                                    <h4 class="fw-bold mb-3" style="color: #165B5E;">
+                                        @item.Preco.ToString("C")
+                                    </h4>
+                                }
+
+                                <a asp-controller="Produto" asp-action="Detalhes" asp-route-id="@item.Id" class="btn btn-dark w-100">
+                                    Ver Detalhes
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,67 @@
+@{
+    string Rota(string action, string controller, object? values = null)
+        => Url.Action(action, controller, values) ?? "#";
+
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var categoria = Context.Request.Query["categoria"].ToString();
+
+    var menu = new[] {
+        new { Texto = "Início", Link = Rota("Index", "Home"), Ativo = controller == "Home" && action == "Index", Promo = false },
+        new { Texto = "Biquínis", Link = Rota("Index", "Produtos", new { categoria = "biquinis" }), Ativo = categoria == "biquinis", Promo = false },
+        new { Texto = "Maiôs", Link = Rota("Index", "Produtos", new { categoria = "maios" }), Ativo = categoria == "maios", Promo = false },
+        new { Texto = "Saídas de praia", Link = Rota("Index", "Produtos", new { categoria = "saidas-de-praia" }), Ativo = categoria == "saidas-de-praia", Promo = false },
+        new { Texto = "Vestidos", Link = Rota("Index", "Produtos", new { categoria = "vestidos" }), Ativo = categoria == "vestidos", Promo = false },
+        new { Texto = "Acessórios", Link = Rota("Index", "Produtos", new { categoria = "acessorios" }), Ativo = categoria == "acessorios", Promo = false },
+        new { Texto = "Promoções", Link = Rota("Index", "Produtos", new { categoria = "promocoes" }), Ativo = categoria == "promocoes", Promo = true }
+    };
+}
+
+<div class="fb-overlay" id="fbOverlay" aria-hidden="true"></div>
+
+<aside class="fb-drawer" id="fbDrawer" aria-hidden="true" aria-label="Menu mobile">
+    <div class="fb-drawer__top">
+        <a class="fb-brand" href="@Rota("Index", "Home")" aria-label="Fenda do Biquíni — Página inicial">
+            <img src="~/images/LOGO.png" alt="Fenda do Biquíni" />
+        </a>
+        <button type="button" class="fb-iconbtn" id="fbMenuClose" aria-label="Fechar menu">
+            <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-close"></use></svg>
+        </button>
+    </div>
+
+    <nav aria-label="Menu mobile">
+        <ul class="fb-drawer__list">
+            @foreach (var item in menu)
+            {
+                var classe = "fb-drawer__link" + (item.Ativo ? " is-active" : "") + (item.Promo ? " fb-drawer__link--promo" : "");
+                <li>
+                    <a class="@classe" href="@item.Link" aria-current="@(item.Ativo ? "page" : null)">@item.Texto</a>
+                </li>
+            }
+        </ul>
+
+        <ul class="fb-drawer__quick">
+            <li>
+                <a href="@Rota("Index", "Conta")">
+                    <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-user"></use></svg>
+                    Minha conta
+                </a>
+            </li>
+            <li>
+                <a href="@Rota("Index", "Carrinho")">
+                    <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-bag"></use></svg>
+                    Carrinho
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="fb-drawer__social" aria-label="Redes sociais">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-instagram"></use></svg>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-facebook"></use></svg>
+        </a>
+    </div>
+</aside>

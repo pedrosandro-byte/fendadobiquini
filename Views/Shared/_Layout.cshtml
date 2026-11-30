@@ -1,0 +1,37 @@
+﻿@{
+    var tituloPagina = ViewData["Title"] as string ?? "Ínicio";
+    var descricao = ViewData["Description"] as string
+        ?? "Fenda do Biquíni: moda praia feminina com leveza e sofisticação tropical.";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@descricao" />
+    <meta name="theme-color" content="#36BFC0" />
+    <title>@tituloPagina | Fenda do Biquíni</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fenda.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    @await Html.PartialAsync("_IconSprite")
+    <a class="fb-skip" href="#conteudo">Ir para o conteúdo</a>
+    @await Html.PartialAsync("_Header")
+    @await Html.PartialAsync("_MobileMenu")
+
+    <main id="conteudo" class="fb-main" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    @await Html.PartialAsync("_Footer")
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/fenda.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

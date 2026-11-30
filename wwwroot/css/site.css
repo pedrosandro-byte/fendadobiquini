@@ -1,0 +1,4 @@
+﻿html { font-size: 16px; position: relative; min-height: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img, svg { max-width: 100%; }

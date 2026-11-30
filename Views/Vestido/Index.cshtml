@@ -1,0 +1,36 @@
+@model IEnumerable<fendadobiquini.Models.Vestido>
+
+@{
+    ViewData["Title"] = "Vestidos";
+}
+
+<div class="container my-5">
+    <h1 class="mb-4" style="color: #165B5E; font-family: serif;">Vestidos Pós-Praia</h1>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="@(item.Imagens.FirstOrDefault() ?? "/images/sem-foto.jpg")"
+                         class="card-img-top" alt="@item.Nome" style="height: 300px; object-fit: cover;">
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">@item.Nome</h5>
+                        <p class="card-text text-muted small mb-2">
+                            Comprimento @item.Comprimento • @item.Tecido @(item.PossuiForro ? "(Com forro)" : "")
+                        </p>
+                        
+                        <p class="card-text mb-1"><strong>Tamanhos:</strong> @string.Join(", ", item.Tamanhos)</p>
+                        <p class="card-text mb-3"><strong>Cores:</strong> @string.Join(", ", item.Cores)</p>
+
+                        <div class="mt-auto">
+                            <h4 class="fw-bold mb-3" style="color: #165B5E;">@item.Preco.ToString("C")</h4>
+                            <a asp-controller="Produto" asp-action="Detalhes" asp-route-id="@item.Id" class="btn btn-dark w-100">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

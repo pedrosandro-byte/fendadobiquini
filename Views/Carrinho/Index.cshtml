@@ -1,0 +1,101 @@
+﻿@model IEnumerable<fendadobiquini.Models.ItemCarrinho>
+
+@{
+    ViewData["Title"] = "Meu carrinho";
+    decimal totalGeral = Model?.Sum(i => i.Subtotal) ?? 0;
+}
+
+<section class="fb-home-section">
+    <div class="fb-container">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="fb-empty-state">
+                <span class="fb-eyebrow">Sua sacola de verão</span>
+                <h1>Seu carrinho está vazio.</h1>
+                <p>Que tal encontrar uma peça para aproveitar os dias de sol?</p>
+                <a class="fb-btn" asp-controller="Biquini" asp-action="Index">Explorar produtos</a>
+            </div>
+        }
+        else
+        {
+            <div class="my-4">
+                <span class="fb-eyebrow">Sua sacola de verão</span>
+                <h1 class="mb-4" style="color: #165B5E; font-family: serif;">Meu Carrinho</h1>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        @foreach (var item in Model)
+                        {
+                            <div class="card border-0 shadow-sm mb-3 p-3">
+                                <div class="row align-items-center g-3">
+                                    <div class="col-3 col-md-2">
+                                        <img src="@(item.Produto.Imagens.FirstOrDefault() ?? "/images/sem-foto.jpg")"
+                                             class="img-fluid rounded"
+                                             alt="@item.Produto.Nome"
+                                             style="height: 90px; width: 100%; object-fit: cover;">
+                                    </div>
+
+                                    <div class="col-9 col-md-5">
+                                        <h5 class="fw-bold mb-1">@item.Produto.Nome</h5>
+                                        <p class="text-muted small mb-1">
+                                            Cor: <strong>@item.Cor</strong> • Tamanho: <strong>@item.Tamanho</strong>
+                                        </p>
+                                        <span class="text-muted small">
+                                            Unitário: @item.PrecoUnitario.ToString("C")
+                                        </span>
+                                    </div>
+
+                                    <div class="col-6 col-md-3 text-md-center">
+                                        <span class="badge bg-light text-dark border px-3 py-2">
+                                            Qtd: @item.Quantidade
+                                        </span>
+                                        <div class="fw-bold mt-1" style="color: #165B5E;">
+                                            @item.Subtotal.ToString("C")
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6 col-md-2 text-end">
+                                        <form asp-controller="Carrinho" asp-action="Remover" method="post">
+                                            <input type="hidden" name="produtoId" value="@item.Produto.Id" />
+                                            <input type="hidden" name="cor" value="@item.Cor" />
+                                            <input type="hidden" name="tamanho" value="@item.Tamanho" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                Remover
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h5 class="fw-bold mb-3" style="color: #165B5E;">Resumo do Pedido</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Itens (@Model.Sum(i => i.Quantidade)):</span>
+                                <span>@totalGeral.ToString("C")</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Frete:</span>
+                                <span class="text-success fw-bold">Grátis</span>
+                            </div>
+                            <hr />
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="fw-bold fs-5">Total:</span>
+                                <span class="fw-bold fs-5" style="color: #165B5E;">@totalGeral.ToString("C")</span>
+                            </div>
+
+                            <button type="button" class="btn btn-dark w-100 py-2 fw-bold mb-2" onclick="alert('Pedido finalizado com sucesso!')">
+                                Finalizar Compra
+                            </button>
+                            <a asp-controller="Biquini" asp-action="Index" class="btn btn-outline-secondary w-100 btn-sm">
+                                Continuar Comprando
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

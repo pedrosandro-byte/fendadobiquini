@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Ínicio";
+    ViewData["Description"] = "Descubra a Fenda do Biquíni: moda praia feminina com leveza, cor e personalidade.";
+}
+<section class="fb-home-hero">
+    <div class="fb-container">
+        <div class="fb-hero__content">
+            <span class="fb-eyebrow">Fenda do Biquíni · Alto verão</span>
+            <h1 class="fb-hero__title">O verão tem<br /><em>o seu jeito.</em></h1>
+            <p class="fb-hero__text">
+                Cores que lembram o sol, leveza que acompanha a brisa e peças para aproveitar cada momento à beira-mar.
+            </p>
+            <div class="fb-hero__actions">
+                <a class="fb-btn" asp-controller="Produtos" asp-action="Index">Explorar coleção</a>
+                <a class="fb-btn--secondary" href="#categorias">Descobrir a marca</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="fb-home-section" id="categorias">
+    <div class="fb-container">
+        <div class="fb-section-heading">
+            <span class="fb-eyebrow">Encontre seu clima</span>
+            <h2>Um verão, mil possibilidades.</h2>
+            <p>Escolha sua próxima peça favorita e entre no ritmo dos dias ensolarados.</p>
+        </div>
+        <div class="fb-category-grid">
+
+<a class="fb-category-card" asp-controller="Produtos" asp-action="Index" asp-route-categoria="biquinis">
+    <img src="/images/categorias/biquini.png" alt="Biquínis" />
+    <span>Biquínis<small>Sol, mar e liberdade</small></span>
+</a>
+            <a class="fb-category-card" asp-controller="Produtos" asp-action="Index" asp-route-categoria="maios">
+
+    <img src="/images/categorias/maios.png" alt="Maiôs" />
+
+                <span>Maiôs<small>Leveza em cada detalhe</small></span>
+            </a>
+            <a class="fb-category-card" asp-controller="Produtos" asp-action="Index" asp-route-categoria="saidas-de-praia">
+
+<img src="/images/categorias/saidadepraia.png" alt="Saídas de Praia" />
+
+                <span>Saídas de praia<small>Do mar para o passeio</small></span>
+            </a>
+            <a class="fb-category-card" asp-controller="Produtos" asp-action="Index" asp-route-categoria="vestidos">
+
+<img src="/images/categorias/vestidos.png" alt="Vestidos" />
+
+                <span>Vestidos<small>Frescor para o verão</small></span>
+            </a>
+<a class="fb-category-card" asp-controller="Produtos" asp-action="Index">
+    <img src="/images/categorias/acessorios.png" alt="Acessórios" />
+    <span>Acessórios<small>O toque final</small></span>
+</a>
+            <a class="fb-category-card" asp-controller="Produtos" asp-action="Index" asp-route-categoria="promocoes">
+c
+<img src="/images/categorias/promocoes.png" alt="Promoções" />
+
+                <span>Promoções<small>Achados para aproveitar</small></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="fb-home-section fb-secao-areia">
+    <div class="fb-container">
+        <div class="fb-brand-note">
+<img src=/images/categorias/fundoareia.png" alt="Fundo" />
+
+            <span class="fb-eyebrow">Nossa essência</span>
+            <h2>Feita de sol, mar e personalidade.</h2>
+            <p>A Fenda do Biquíni celebra a alegria do verão com uma identidade tropical, acolhedora e cheia de cor.</p>
+        </div>
+    </div>
+</section>

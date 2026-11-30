@@ -1,0 +1,286 @@
+﻿@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<section class="fb-cadastro">
+    <div class="fb-cadastro__container">
+
+        <div class="fb-cadastro__cabecalho">
+            <span class="fb-cadastro__etiqueta">SEJA BEM-VINDO!</span>
+            <h1>Faça seu cadastro</h1>
+            <p>Queremos conhecer você para deixar sua experiência ainda mais especial.</p>
+        </div>
+
+        <form class="fb-cadastro__form" id="formCadastro">
+
+            <div class="fb-cadastro__grid">
+                <div class="fb-cadastro__campo">
+                    <label for="Nome">Nome</label>
+                    <input type="text" id="Nome" name="Nome"
+                           placeholder="Seu primeiro nome" autocomplete="given-name" required />
+                </div>
+
+                <div class="fb-cadastro__campo">
+                    <label for="Sobrenome">Sobrenome</label>
+                    <input type="text" id="Sobrenome" name="Sobrenome"
+                           placeholder="Seu sobrenome" autocomplete="family-name" required />
+                </div>
+
+                <div class="fb-cadastro__campo">
+                    <label for="Telefone">Telefone</label>
+                    <input type="tel" id="Telefone" name="Telefone"
+                           placeholder="+55 (11) 99999-9999"
+                           autocomplete="tel" maxlength="19" required />
+                </div>
+
+                <div class="fb-cadastro__campo">
+                    <label for="Email">E-mail</label>
+                    <input type="email" id="Email" name="Email"
+                           placeholder="voce@email.com" autocomplete="email" required />
+                </div>
+
+                <div class="fb-cadastro__campo">
+    <label for="Senha">Senha</label>
+    <input type="password" id="Senha" name="Senha"
+           placeholder="Crie uma senha"
+           autocomplete="new-password"
+           minlength="8" required />
+</div>
+
+                <div class="fb-cadastro__campo">
+                    <label for="DataNascimento">Data de nascimento</label>
+                    <input type="date" id="DataNascimento" name="DataNascimento"
+                           autocomplete="bday" required />
+                </div>
+
+                <div class="fb-cadastro__campo">
+                    <label for="Apelido">Como podemos chamar você?</label>
+                    <input type="text" id="Apelido" name="Apelido"
+                           placeholder="Seu apelido ou nome preferido" required />
+                </div>
+            </div>
+
+            <div class="fb-cadastro__botoes">
+
+<a asp-controller="Conta" asp-action="Login"
+    class="fb-cadastro__btn fb-cadastro__btn--login">
+    Já tem um cadastro? Faça Login!
+</a>
+
+                <a asp-controller="Home" asp-action="Index"
+                   class="fb-cadastro__btn fb-cadastro__btn--cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="fb-cadastro__btn fb-cadastro__btn--concluir">
+                    Concluir Cadastro
+                </button>
+            </div>
+
+        </form>
+
+        <p class="fb-cadastro__rodape">
+            <span>☀</span> É sempre verão quando você está aqui.
+        </p>
+
+    </div>
+</section>
+
+@section Styles {
+<style>
+    .fb-cadastro {
+        background: linear-gradient(135deg, #FFF0D7, #fffaf2);
+        padding: 65px 20px 75px;
+    }
+
+    .fb-cadastro__container {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .fb-cadastro__cabecalho {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .fb-cadastro__etiqueta {
+        display: inline-block;
+        background: #F4C96B;
+        color: #245E61;
+        padding: 6px 17px;
+        border-radius: 30px;
+        font-size: .75rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .fb-cadastro__cabecalho h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        margin-bottom: 8px;
+    }
+
+    .fb-cadastro__cabecalho p {
+        color: #245E61;
+        margin: 0;
+    }
+
+    .fb-cadastro__form {
+        background: #FFFFFF;
+        padding: clamp(22px, 5vw, 45px);
+        border-radius: 26px;
+        box-shadow: 0 12px 35px rgba(36, 94, 97, .12);
+        border-top: 6px solid #36BFC0;
+    }
+
+    .fb-cadastro__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 23px 20px;
+    }
+
+    .fb-cadastro__campo {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .fb-cadastro__campo label {
+        color: #245E61;
+        font-weight: 700;
+        font-size: .92rem;
+    }
+
+    .fb-cadastro__campo input {
+        width: 100%;
+        height: 52px;
+        padding: 0 16px;
+        border: 1.5px solid #d8e7e3;
+        border-radius: 12px;
+        background: #fff;
+        color: #245E61;
+        font: inherit;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .fb-cadastro__campo input::placeholder {
+        color: #9aadaa;
+    }
+
+    .fb-cadastro__campo input:focus {
+        outline: none;
+        border-color: #36BFC0;
+        box-shadow: 0 0 0 4px rgba(54, 191, 192, .14);
+    }
+
+    .fb-cadastro__botoes {
+        display: flex;
+        justify-content: flex-end;
+        gap: 14px;
+        margin-top: 35px;
+    }
+
+    .fb-cadastro__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 25px;
+        border: 0;
+        border-radius: 30px;
+        font: inherit;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform .2s, filter .2s;
+    }
+
+    .fb-cadastro__btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(.96);
+    }
+
+    .fb-cadastro__btn--cancelar {
+        background: #FCE0D8;
+        color: #B94D3A;
+    }
+    .fb-cadastro__btn--login {
+        background: #D9F2F0
+        color: #245E61
+
+}
+
+    .fb-cadastro__btn--concluir {
+        background: #CDEDE3;
+        color: #245E61;
+    }
+
+    .fb-cadastro__rodape {
+        text-align: center;
+        margin-top: 25px;
+        color: #245E61;
+        font-size: .9rem;
+    }
+
+    .fb-cadastro__rodape span {
+        color: #F4C96B;
+        font-size: 1.2rem;
+    }
+
+    @@media (max-width: 600px) {
+        .fb-cadastro {
+            padding: 40px 15px 55px;
+        }
+
+        .fb-cadastro__grid {
+            grid-template-columns: 1fr;
+        }
+
+        .fb-cadastro__botoes {
+            flex-direction: column-reverse;
+        }
+
+        .fb-cadastro__btn {
+            width: 100%;
+        }
+    }
+</style>
+}
+
+@section Scripts {
+<script>
+    const telefone = document.getElementById("Telefone");
+
+    telefone.addEventListener("input", function () {
+        let numeros = this.value.replace(/\D/g, "");
+
+        if (numeros.startsWith("55")) {
+            numeros = numeros.substring(2);
+        }
+
+        numeros = numeros.substring(0, 11);
+
+        let formatado = "+55";
+
+        if (numeros.length > 0) {
+            formatado += " (" + numeros.substring(0, 2);
+        }
+
+        if (numeros.length >= 3) {
+            formatado += ") " + numeros.substring(2, 7);
+        }
+
+        if (numeros.length >= 8) {
+            formatado += "-" + numeros.substring(7, 11);
+        }
+
+        this.value = formatado;
+    });
+
+    document.getElementById("formCadastro").addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("A tela está pronta! Na próxima etapa vamos conectar o cadastro ao sistema.");
+    });
+</script>
+}

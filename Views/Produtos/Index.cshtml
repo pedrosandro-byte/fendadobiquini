@@ -1,0 +1,26 @@
+﻿@{
+    var categoria = ViewData["Categoria"] as string;
+    var busca = ViewData["Busca"] as string;
+    var titulo = ViewData["Title"] as string ?? "Nossa coleção";
+}
+<section class="fb-home-section">
+    <div class="fb-container">
+        <div class="fb-section-heading">
+            <span class="fb-eyebrow">Fenda do Biquíni</span>
+            <h1>@titulo</h1>
+            @if (!string.IsNullOrWhiteSpace(busca))
+            {
+                <p>Você pesquisou por: <strong>@busca</strong></p>
+            }
+            else
+            {
+                <p>Peças para acompanhar seus melhores dias de sol.</p>
+            }
+        </div>
+        <div class="fb-empty-state">
+            <h2>A coleção está chegando!</h2>
+            <p>Estamos preparando esta vitrine com muito carinho. Em breve, você poderá explorar os produtos por aqui.</p>
+            <a class="fb-btn" asp-controller="Home" asp-action="Index">Voltar para o início</a>
+        </div>
+    </div>
+</section>

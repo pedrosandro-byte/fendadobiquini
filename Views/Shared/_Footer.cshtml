@@ -1,0 +1,65 @@
+﻿@{
+    string Rota(string action, string controller)
+        => Url.Action(action, controller) ?? "#";
+    var categorias = new[] {
+        new { Texto = "Biquínis", Link = Url.Action("Index", "Produtos", new { categoria = "biquinis" }) ?? "#" },
+        new { Texto = "Maiôs", Link = Url.Action("Index", "Produtos", new { categoria = "maios" }) ?? "#" },
+        new { Texto = "Saídas de praia", Link = Url.Action("Index", "Produtos", new { categoria = "saidas-de-praia" }) ?? "#" },
+        new { Texto = "Vestidos", Link = Url.Action("Index", "Produtos", new { categoria = "vestidos" }) ?? "#" },
+        new { Texto = "Acessórios", Link = Url.Action("Index", "Produtos", new { categoria = "acessorios" }) ?? "#" }
+    };
+}
+<div class="fb-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false">
+        <path class="fb-wave__a" d="M0,38 C220,78 430,6 720,34 C1010,62 1230,14 1440,46 L1440,90 L0,90 Z"></path>
+        <path class="fb-wave__b" d="M0,58 C260,16 500,92 780,56 C1040,24 1250,70 1440,44 L1440,90 L0,90 Z"></path>
+    </svg>
+</div>
+<footer class="fb-footer">
+    <div class="fb-container">
+        <div class="fb-footer__grid">
+            <div class="fb-footer__brand">
+                <a class="fb-brand" href="@Rota("Index", "Home")" aria-label="Fenda do Biquíni — Página inicial">
+                    <img src="~/images/LOGO.png" alt="Fenda do Biquíni" />
+                </a>
+                <p>Moda praia feminina pensada para o seu verão: biquínis, maiôs e peças com leveza, conforto e sofisticação tropical.</p>
+            </div>
+            <nav aria-label="Categorias">
+                <h2 class="fb-footer__title">Categorias</h2>
+                <ul class="fb-footer__links">
+                    @foreach (var item in categorias) { <li><a href="@item.Link">@item.Texto</a></li> }
+                </ul>
+            </nav>
+            <nav aria-label="Atendimento">
+                <h2 class="fb-footer__title">Atendimento</h2>
+                <ul class="fb-footer__links">
+                    <li><a href="mailto:contato@fendadobiquini.com.br">Fale conosco</a></li>
+                    <li><a href="@Rota("Privacy", "Home")">Política de privacidade</a></li>
+                </ul>
+                <p class="fb-footer__info">Segunda a sexta, das 9h às 18h<br />
+                    <a href="mailto:contato@fendadobiquini.com.br">contato@fendadobiquini.com.br</a></p>
+            </nav>
+            <nav aria-label="Minha conta">
+                <h2 class="fb-footer__title">Minha conta</h2>
+                <ul class="fb-footer__links">
+                    <li><a href="@Rota("Index", "Conta")">Entrar ou cadastrar-se</a></li>
+                    <li><a href="@Rota("Index", "Carrinho")">Carrinho</a></li>
+                </ul>
+            </nav>
+            <div class="fb-footer__redes">
+                <h2 class="fb-footer__title">Redes sociais</h2>
+                <ul class="fb-social">
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="fb-icon"><use href="#fb-i-instagram"></use></svg></a></li>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="fb-icon"><use href="#fb-i-facebook"></use></svg></a></li>
+                </ul>
+                <p>Siga-nos: &#64;fendadobiquini</p>
+            </div>
+        </div>
+    </div>
+    <div class="fb-footer__bottom">
+        <div class="fb-container fb-footer__bottom-inner">
+            <p>&copy; @DateTime.Now.Year Fenda do Biquíni. Todos os direitos reservados.</p>
+            <p>Moda praia feminina</p>
+        </div>
+    </div>
+</footer>

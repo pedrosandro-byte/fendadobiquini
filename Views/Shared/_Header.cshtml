@@ -1,0 +1,84 @@
+﻿@{
+    string Rota(string action, string controller, object? values = null)
+        => Url.Action(action, controller, values) ?? "#";
+
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var categoria = Context.Request.Query["categoria"].ToString();
+
+    var inicio = Rota("Index", "Home");
+    var produtos = Rota("Index", "Produto");
+    var carrinho = Rota("Index", "Carrinho");
+    var conta = Rota("Index", "Conta");
+    var promocoes = Rota("Index", "Promocao");
+
+    var menu = new[] {
+    new { Texto = "Início", Link = inicio, Ativo = controller == "Home", Promo = false },
+    new { Texto = "Biquínis", Link = Rota("Index", "Biquini"), Ativo = controller == "Biquini", Promo = false },
+    new { Texto = "Maiôs", Link = Rota("Index", "Maio"), Ativo = controller == "Maio", Promo = false },
+    new { Texto = "Saídas de praia", Link = Rota("Index", "SaidaDePraia"), Ativo = controller == "SaidaDePraia", Promo = false },
+    new { Texto = "Vestidos", Link = Rota("Index", "Vestido"), Ativo = controller == "Vestido", Promo = false },
+    new { Texto = "Acessórios", Link = Rota("Index", "Acessorio"), Ativo = controller == "Acessorio", Promo = false },
+    new { Texto = "Promoções", Link = promocoes, Ativo = controller == "Promocao", Promo = true }
+
+    };
+    var qtdCarrinho = ViewData["QtdCarrinho"] is int quantidade ? quantidade : 0;
+}
+<div class="fb-promo" role="region" aria-label="Aviso promocional">
+    <div class="fb-container fb-promo__inner">
+        <p class="fb-promo__texto">
+            <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-sun"></use></svg>
+            <span><strong>Seu verão começa aqui!</strong> <span class="fb-promo__extra">Descubra as novidades da coleção.</span></span>
+        </p>
+        <a href="@promocoes">Ver promoções</a>
+    </div>
+</div>
+
+<header class="fb-header" id="fbHeader">
+    <div class="fb-container fb-bar">
+        <button type="button" class="fb-iconbtn fb-burger" id="fbMenuToggle"
+                aria-label="Abrir menu" aria-expanded="false" aria-controls="fbDrawer">
+            <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-menu"></use></svg>
+        </button>
+
+        <a class="fb-brand" href="@inicio" aria-label="Fenda do Biquíni — Página inicial">
+            <img src="~/images/LOGO.png" alt="Fenda do Biquíni" />
+        </a>
+
+        <nav class="fb-nav" aria-label="Menu principal">
+            <ul class="fb-nav__list">
+                @foreach (var item in menu)
+                {
+                    var classe = "fb-nav__link" + (item.Ativo ? " is-active" : "") + (item.Promo ? " fb-nav__link--promo" : "");
+                    <li><a class="@classe" href="@item.Link" aria-current="@(item.Ativo ? "page" : null)">@item.Texto</a></li>
+                }
+            </ul>
+        </nav>
+
+        <div class="fb-actions">
+            <button type="button" class="fb-iconbtn" id="fbSearchToggle"
+                    aria-label="Pesquisar" title="Pesquisar" aria-expanded="false" aria-controls="fbSearch">
+                <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-search"></use></svg>
+            </button>
+            <a class="fb-iconbtn fb-hide-xs" href="@conta" aria-label="Minha conta" title="Minha conta">
+                <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-user"></use></svg>
+            </a>
+            <a class="fb-iconbtn" href="@carrinho" aria-label="Carrinho de compras" title="Carrinho">
+                <svg class="fb-icon" aria-hidden="true"><use href="#fb-i-bag"></use></svg>
+                <span class="fb-badge" data-fb-cart-count hidden>@(qtdCarrinho > 99 ? "99+" : qtdCarrinho.ToString())</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="fb-search" id="fbSearch">
+        <div class="fb-container">
+            <form class="fb-search__form" role="search" method="get" action="@produtos">
+                <label class="fb-sr" for="fbSearchInput">Pesquisar produtos</label>
+                <input class="fb-search__input" id="fbSearchInput" name="busca" type="search"
+                       value="@Context.Request.Query["busca"]"
+                       placeholder="Buscar biquínis, maiôs, saídas de praia…" autocomplete="off" />
+                <button class="fb-btn" type="submit">Buscar</button>
+            </form>
+        </div>
+    </div>
+</header>
